@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ASN Tool GM</title>
+  <meta name="theme-color" content="#0f0a1f" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="topbar">
+      <div class="orb orb-left"></div>
+      <h1>ASN Tool GM</h1>
+      <div class="orb orb-right"></div>
+    </header>
+
+    <section class="panel hero-panel">
+      <div class="badge">PDF sang ảnh</div>
+      <h2>Thêm PDF → Xử lý → Phân loại → Tải ZIP</h2>
+      <p>Tối đa 100 PDF mỗi lượt. Ảnh xuất đủ trang theo tỉ lệ A4, xử lý cuốn chiếu để phù hợp Render gói Free.</p>
+    </section>
+
+    <section class="panel">
+      <nav class="tabs">
+        <button class="tab active">Chuyển đổi</button>
+        <button class="tab" disabled>Lịch sử</button>
+      </nav>
+
+      <form id="uploadForm" class="upload-area">
+        <label for="pdfInput" class="upload-drop">
+          <input id="pdfInput" type="file" name="files" accept="application/pdf" multiple />
+          <span class="upload-icon">☁</span>
+          <strong>Chọn từ 1 đến 100 PDF</strong>
+          <small>Tự động phân nhóm CPT / OP / GP</small>
+        </label>
+
+        <div class="file-summary" id="fileSummary">Chưa có file nào được chọn</div>
+
+        <button type="submit" class="primary-btn">Bắt đầu xử lý</button>
+      </form>
+    </section>
+
+    <section class="panel progress-panel" id="progressPanel" hidden>
+      <div class="progress-head">
+        <span>Tiến trình</span>
+        <strong id="progressText">0/0</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p id="statusText">Đang chờ</p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" hidden>
+      <div class="group-grid">
+        <article class="group-card">
+          <h3>CPT</h3>
+          <p>Line No: C2</p>
+          <a id="downloadCPT" class="download-btn disabled" aria-disabled="true">Chưa có file ZIP</a>
+        </article>
+        <article class="group-card">
+          <h3>OP</h3>
+          <p>Line No: C1</p>
+          <a id="downloadOP" class="download-btn disabled" aria-disabled="true">Chưa có file ZIP</a>
+        </article>
+        <article class="group-card">
+          <h3>GP</h3>
+          <p>Line No: D2 hoặc GP</p>
+          <a id="downloadGP" class="download-btn disabled" aria-disabled="true">Chưa có file ZIP</a>
+        </article>
+      </div>
+
+      <div class="result-list-wrap">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>PDF</th>
+              <th>ASN</th>
+              <th>ETA</th>
+              <th>Nhóm</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

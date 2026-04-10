@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: asn-tool-gm-pdf-image
+    runtime: docker
+    plan: free
+    autoDeploy: true
